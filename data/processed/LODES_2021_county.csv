@@ -1,82 +1,82 @@
-w_county,h_county,commuters
-Alameda,Alameda,329818
-Alameda,Contra Costa,103482
-Alameda,Marin,7576
-Alameda,Napa,2758
-Alameda,San Francisco,33593
-Alameda,San Mateo,29653
-Alameda,Santa Clara,73484
-Alameda,Solano,17837
-Alameda,Sonoma,8191
-Contra Costa,Alameda,48214
-Contra Costa,Contra Costa,174261
-Contra Costa,Marin,4500
-Contra Costa,Napa,3633
-Contra Costa,San Francisco,9327
-Contra Costa,San Mateo,7589
-Contra Costa,Santa Clara,13828
-Contra Costa,Solano,24394
-Contra Costa,Sonoma,5308
-Marin,Alameda,6459
-Marin,Contra Costa,10512
-Marin,Marin,37454
-Marin,Napa,2126
-Marin,San Francisco,7884
-Marin,San Mateo,3364
-Marin,Santa Clara,2637
-Marin,Solano,5283
-Marin,Sonoma,14195
-Napa,Alameda,1436
-Napa,Contra Costa,2479
-Napa,Marin,909
-Napa,Napa,30800
-Napa,San Francisco,762
-Napa,San Mateo,506
-Napa,Santa Clara,1068
-Napa,Solano,12426
-Napa,Sonoma,6317
-San Francisco,Alameda,105771
-San Francisco,Contra Costa,62881
-San Francisco,Marin,26555
-San Francisco,Napa,2636
-San Francisco,San Francisco,232244
-San Francisco,San Mateo,77042
-San Francisco,Santa Clara,40035
-San Francisco,Solano,11659
-San Francisco,Sonoma,10054
-San Mateo,Alameda,58023
-San Mateo,Contra Costa,20415
-San Mateo,Marin,4688
-San Mateo,Napa,1102
-San Mateo,San Francisco,47390
-San Mateo,San Mateo,132482
-San Mateo,Santa Clara,64217
-San Mateo,Solano,5225
-San Mateo,Sonoma,3862
-Santa Clara,Alameda,113199
-Santa Clara,Contra Costa,33135
-Santa Clara,Marin,4142
-Santa Clara,Napa,1683
-Santa Clara,San Francisco,32679
-Santa Clara,San Mateo,64071
-Santa Clara,Santa Clara,604856
-Santa Clara,Solano,7248
-Santa Clara,Sonoma,5566
-Solano,Alameda,5053
-Solano,Contra Costa,11205
-Solano,Marin,1229
-Solano,Napa,5102
-Solano,San Francisco,1597
-Solano,San Mateo,1544
-Solano,Santa Clara,2875
-Solano,Solano,63398
-Solano,Sonoma,3566
-Sonoma,Alameda,4417
-Sonoma,Contra Costa,4818
-Sonoma,Marin,5049
-Sonoma,Napa,5763
-Sonoma,San Francisco,2375
-Sonoma,San Mateo,1739
-Sonoma,Santa Clara,2965
-Sonoma,Solano,5215
-Sonoma,Sonoma,124920
+w_county,h_county,commuters,commuters_wfh_adj
+Alameda,Alameda,329818,214365.6975
+Alameda,Contra Costa,103482,74518.2129
+Alameda,Marin,7576,4857.7678
+Alameda,Napa,2758,2310.8256
+Alameda,San Francisco,33593,18280.3325
+Alameda,San Mateo,29653,19868.2184
+Alameda,Santa Clara,73484,47381.0587
+Alameda,Solano,17837,15560.3337
+Alameda,Sonoma,8191,6505.43
+Contra Costa,Alameda,48214,31336.7607
+Contra Costa,Contra Costa,174261,125486.7348
+Contra Costa,Marin,4500,2885.4217
+Contra Costa,Napa,3633,3043.9556
+Contra Costa,San Francisco,9327,5075.4818
+Contra Costa,San Mateo,7589,5084.8113
+Contra Costa,Santa Clara,13828,8916.0263
+Contra Costa,Solano,24394,21280.416
+Contra Costa,Sonoma,5308,4215.7029
+Marin,Alameda,6459,4198.0366
+Marin,Contra Costa,10512,7569.775
+Marin,Marin,37454,24015.6856
+Marin,Napa,2126,1781.2963
+Marin,San Francisco,7884,4290.2432
+Marin,San Mateo,3364,2253.9604
+Marin,Santa Clara,2637,1700.2865
+Marin,Solano,5283,4608.6922
+Marin,Sonoma,14195,11273.9078
+Napa,Alameda,1436,933.3303
+Napa,Contra Costa,2479,1785.1477
+Napa,Marin,909,582.8552
+Napa,Napa,30800,25806.1747
+Napa,San Francisco,762,414.6582
+Napa,San Mateo,506,339.0321
+Napa,Santa Clara,1068,688.6257
+Napa,Solano,12426,10839.9791
+Napa,Sonoma,6317,5017.0677
+San Francisco,Alameda,105771,68746.0181
+San Francisco,Contra Costa,62881,45281.1092
+San Francisco,Marin,26555,17027.1942
+San Francisco,Napa,2636,2208.6064
+San Francisco,San Francisco,232244,126380.4226
+San Francisco,San Mateo,77042,51619.9805
+San Francisco,Santa Clara,40035,25813.7919
+San Francisco,Solano,11659,10170.8769
+San Francisco,Sonoma,10054,7985.0559
+San Mateo,Alameda,58023,37712.1348
+San Mateo,Contra Costa,20415,14701.0042
+San Mateo,Marin,4688,3005.9682
+San Mateo,Napa,1102,923.3248
+San Mateo,San Francisco,47390,25788.2582
+San Mateo,San Mateo,132482,88766.1049
+San Mateo,Santa Clara,64217,41405.8768
+San Mateo,Solano,5225,4558.0952
+San Mateo,Sonoma,3862,3067.2654
+Santa Clara,Alameda,113199,73573.8577
+Santa Clara,Contra Costa,33135,23860.7776
+Santa Clara,Marin,4142,2655.8704
+Santa Clara,Napa,1683,1410.1231
+Santa Clara,San Francisco,32679,17782.9603
+Santa Clara,San Mateo,64071,42929.1006
+Santa Clara,Santa Clara,604856,389999.4238
+Santa Clara,Solano,7248,6322.8849
+Santa Clara,Sonoma,5566,4420.6108
+Solano,Alameda,5053,3284.2048
+Solano,Contra Costa,11205,8068.8098
+Solano,Marin,1229,788.0407
+Solano,Napa,5102,4274.7761
+Solano,San Francisco,1597,869.0409
+Solano,San Mateo,1544,1034.5169
+Solano,Santa Clara,2875,1853.7443
+Solano,Solano,63398,55306.0513
+Solano,Sonoma,3566,2832.1772
+Sonoma,Alameda,4417,2870.8357
+Sonoma,Contra Costa,4818,3469.4802
+Sonoma,Marin,5049,3237.4432
+Sonoma,Napa,5763,4828.6034
+Sonoma,San Francisco,2375,1292.4058
+Sonoma,San Mateo,1739,1165.1715
+Sonoma,Santa Clara,2965,1911.7745
+Sonoma,Solano,5215,4549.3716
+Sonoma,Sonoma,124920,99213.5656

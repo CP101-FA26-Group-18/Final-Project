@@ -4,7 +4,11 @@ import numpy as np
 import pandas as pd
 import geopandas as gpd
 
-# for importing and cleaning lodes data
+# ----------------
+# # for lodes data
+# ----------------
+
+# import 
 def load_and_clean_lodes_od(year, lodes_path, bay_area_county_FIPS, state='ca'): # year must be integer
     """
     takes a year (2017-2023) and loads the LODES dataset for that year into the notebook. 
@@ -33,14 +37,15 @@ def load_and_clean_lodes_od(year, lodes_path, bay_area_county_FIPS, state='ca'):
     return df_bay
 
 # adds tracts and counties using gecode columns
-def lodes_county_tracts_adder(df_raw):
+def lodes_county_tracts_adder(df_raw, county_fips_to_name):
     """
     adds counties and tracts columns for origins and destinations.
     does not return anything, edits inputted dataframe in place.
+    will give counties by name, not fips code
     """
     
-    df_raw["w_county"] = df_raw["w_geocode"].str.slice(0, 5)
-    df_raw["h_county"] = df_raw["h_geocode"].str.slice(0, 5)
+    df_raw["w_county"] = df_raw["w_geocode"].str.slice(0, 5).map(county_fips_to_name)
+    df_raw["h_county"] = df_raw["h_geocode"].str.slice(0, 5).map(county_fips_to_name)
     df_raw["w_tract"] = df_raw["w_geocode"].str.slice(0, 11)
     df_raw["h_tract"] = df_raw["h_geocode"].str.slice(0, 11)
 
@@ -106,11 +111,12 @@ def lodes_city_adder_grouper(lodes_df,tract_to_city):
     lodes_df_temp["w_city"] = lodes_df_temp["w_city"].fillna("Unincorporated")
     lodes_df_temp["h_city"] = lodes_df_temp["h_city"].fillna("Unincorporated")
 
-    df_city_od = lodes_df_temp.groupby(["w_city", "h_city"], as_index=False)["commuters"].sum()
+    df_city_od = lodes_df_temp.groupby(["w_city", "h_city", "w_county","h_county"], as_index=False)["commuters"].sum()
 
     return df_city_od
 
 # changes the county column from using fips codes to using actual names
+# DEPRECATED: functionality integrated into lodes_county_tracts_adder
 def county_fips_to_name_mapper(LODES_year_county, county_fips_to_name):
     """
     input county LODES df and county fips mapper dict
@@ -120,7 +126,23 @@ def county_fips_to_name_mapper(LODES_year_county, county_fips_to_name):
     LODES_year_county['h_county'] = LODES_year_county['h_county'].map(county_fips_to_name)
     return LODES_year_county
 
+# combines all spatial granularities into one beeg table
+def lodes_all_levels(tract_df, tract_to_city):
+    """
+    input: tract-level df from lodes_tract_grouper (with county names) and the tract_to_city dict
+    returns county, city and tract columns for both w and h, plus commuters
+    NOTE: one row per tract pair; does not modify the input df
+    """
+    out = tract_df.copy()
+    for side in ["w", "h"]:
+        out[f"{side}_city"] = out[f"{side}_tract"].map(tract_to_city).fillna("Unincorporated")
+    return out[["w_county", "w_city", "w_tract",
+                "h_county", "h_city", "h_tract", "commuters"]]
+
+# ----------------
 # for acs data
+# ----------------
+
 def acs_col_desc_cleaner(acs_df):
     """ 
     input: acs df
@@ -129,6 +151,7 @@ def acs_col_desc_cleaner(acs_df):
     acs_df_cleaned = acs_df.loc[:, ~acs_df.columns.str.contains('M$')].loc[lambda df: df['GEO_ID'] != 'Geography']
     return acs_df_cleaned
 
+# DEPRECATED: 
 def acs_county_extractor(acs_year, county_fips_to_name):
     '''
     extract county code from full fips code in geo_id col
@@ -139,6 +162,7 @@ def acs_county_extractor(acs_year, county_fips_to_name):
     acs_year_w_county['county'] = acs_year_w_county['FIPS'].map(county_fips_to_name)
     return acs_year_w_county
 
+# DEPRECATED: 
 def acs_wfh_adder(acs_year_w_county):
     '''
     first returns the df that has three cols: county fips, county name, and WFH prop
@@ -148,3 +172,35 @@ def acs_wfh_adder(acs_year_w_county):
     acs_year_wfh = acs_year_w_county.copy()
     acs_year_wfh['WFH prop'] = prop_wfh
     return acs_year_wfh, prop_wfh
+
+def acs_wfh_prop(acs_df):
+    """
+    returns WFH proportion for each county in the file, indexed by 5-digit FIPS
+    for more reliable WFH proportion calculation; handles non-numeric values in the ACS data
+    """
+    fips = acs_df["GEO_ID"].str[-5:]
+    wfh = pd.to_numeric(acs_df["B08301_021E"], errors="coerce")  # non-numbers -> NaN
+    total = pd.to_numeric(acs_df["B08301_001E"], errors="coerce")
+    return pd.Series((wfh / total).to_numpy(), index=fips)
+
+# ----------------
+# for nWFH commuter counts
+# ----------------
+
+# adds WFH-adjusted commuter counts (on home county)
+def lodes_wfh_adder(lodes_df, acs_wfh, year):
+    """
+    input: LODES df (county, city, tract or all levels), acs_wfh df, year as integer
+    returns a copy with commuters_wfh_adj = commuters * (1 - home county WFH prop)
+    NOTE: NaN for 2020 (no ACS data) and wherever the county's WFH prop is missing
+    """
+    lodes_wfh = lodes_df.copy()
+
+    if year == 2020:
+        lodes_wfh["commuters_wfh_adj"] = np.nan
+    else:
+        county_to_prop = acs_wfh.set_index("county")[f"WFH prop {year}"]
+        prop_wfh = lodes_wfh["h_county"].map(county_to_prop)
+        lodes_wfh["commuters_wfh_adj"] = (lodes_wfh["commuters"] * (1 - prop_wfh)).round(4)
+
+    return lodes_wfh
