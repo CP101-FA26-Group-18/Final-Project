@@ -114,7 +114,36 @@
 
     const ALL_COUNTIES = NODES_DATA.map(d => d.county);
     let currentYear = "2017";
-    let selectedCounties = new Set(ALL_COUNTIES);  // default: all counties shown
+    let selectedCounties = new Set(["Alameda"]);  // default: only alameda shown
+
+
+    //ARROW!
+    const ARROW_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
+      '<path d="M32 4 L58 58 L32 46 L6 58 Z" fill="white"/></svg>'
+    );
+
+    // Arrow in the middle of the line for direction
+    function arrowFor(d) {
+      const p = d.path;
+      const mid = Math.floor(p.length / 2);
+      const a = p[mid - 1];
+      const b = p[mid + 1];
+      const pos = p[mid];
+
+      // Correct positioning on map
+      const lat = pos[1] * Math.PI / 180;
+      const dx = (b[0] - a[0]) * Math.cos(lat);
+      const dy = (b[1] - a[1]);
+      // Rotate to look correct
+      const angle = -(Math.atan2(dx, dy) * 180 / Math.PI);
+
+      return { position: pos, angle, color: d.color, route: d.route,
+              commuters_wfh_adj: d.commuters_wfh_adj, width: d.width };
+    }
+
+
+
 
     // builds every layer from the current year and county selection
     function buildLayers() {
@@ -151,6 +180,24 @@
         highlightColor: [56, 189, 248, 240]
       });
 
+      const arrowLayer = new deck.IconLayer({
+        id: "flow-arrows-" + currentYear,
+        data: shownFlows.map(arrowFor),
+        getIcon: () => ({ url: ARROW_SVG, width: 64, height: 64, anchorY: 32, mask: true }),
+        getPosition: d => d.position,
+        getAngle: d => d.angle,
+        getColor: d => [d.color[0], d.color[1], d.color[2], 255],
+        getSize: d => 8 + d.width * 1.6,
+        sizeUnits: "pixels",
+        sizeMinPixels: 9,
+        sizeMaxPixels: 26,
+        billboard: false,
+        pickable: true,
+        autoHighlight: true,
+        highlightColor: [56, 189, 248, 240]
+      });
+
+
       const nodeLayer = new deck.ScatterplotLayer({
         id: "county-nodes",
         data: shownNodes,
@@ -181,7 +228,7 @@
         pickable: false
       });
 
-      return [countyLayer, flowLayer, nodeLayer, labelLayer];
+      return [countyLayer, flowLayer, arrowLayer, nodeLayer, labelLayer];
     }
 
     const deckgl = new deck.Deck({
@@ -239,6 +286,8 @@
       selectedCounties = checked ? new Set(ALL_COUNTIES) : new Set();
       refreshMap();
     }
+    
+    refreshMap();
   </script>
 </body>
 </html>
