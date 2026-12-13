@@ -18,9 +18,7 @@ header .frame,nav,.brand,.tag,.fn,.row{display:flex;align-items:center}
 header .frame,.fn,.row{justify-content:space-between}
 header .frame{min-height:65px;gap:16px}
 .brand,nav a,.tag,.label,.action,.fn a,.outside,summary{font-size:13px;font-weight:600;text-decoration:none}
-.brand{gap:10px;letter-spacing:.04em;white-space:nowrap}
-.brand b{font-weight:400;color:#bcc6d1;border-left:1px solid #59616b;padding-left:12px}
-.brand svg{color:var(--orange)}
+.brand{min-height:29px;letter-spacing:.04em;white-space:nowrap;font-weight:400;color:#bcc6d1}
 nav{gap:25px}
 nav a{color:#d3dce6}
 nav a:hover,nav a.current,header a:hover,footer a:hover{color:var(--orange)}
@@ -91,14 +89,12 @@ footer p{font-size:13px;margin:5px 0;color:#cad5dc}
  .copy{grid-template-columns:1fr;gap:22px}
  .prose{max-width:none}
  .hero .frame{padding-block:46px}
- .brand b{display:none}
  .fn h3{font-size:18px}
 }
 @media(max-width:735px){
  header{position:relative}
  html{scroll-padding-top:10px}
  header .frame{display:block;padding-block:13px}
- .brand b{display:inline}
  nav{flex-wrap:wrap;gap:6px 14px;margin-top:9px}
  nav a{font-size:12px}
  .hero .frame{grid-template-columns:1fr;gap:20px;padding-block:38px 25px}
@@ -121,7 +117,7 @@ footer p{font-size:13px;margin:5px 0;color:#cad5dc}
 <body id="top">
 <a class="skip" href="#question">Skip to the research question</a>
 <header><div class="frame">
-<a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" width="29" height="29" stroke="currentColor" stroke-width="2.3"><path d="M3 23 L15 6 L27 23 M3 23 L22 14"/><g fill="#121722"><circle cx="4" cy="23" r="3"/><circle cx="15" cy="6" r="3"/><circle cx="26" cy="23" r="3"/></g></svg>CYPLAN 101 <b>Group 18</b></a>
+<a class="brand" href="#top">Group 18</a>
 <nav aria-label="Project sections"><a href="#question">Question</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#code">Reproducibility</a><a href="https://github.com/CP101-FA26-Group-18/Final-Project">GitHub</a></nav>
 </div></header>
 <main>
