@@ -98,3 +98,10 @@ There are some missing values in the dataset for Napa county, which was was disc
 
 ### Second, Visualizations
 Once the cleaned csv files are generated from the `analysis.ipynb` notebook, run the `visual_set_1.ipynb` and `visual_set_2.ipynb` notebooks in the same `notebooks` folder to produce the visualizations. `visual_set_1.ipynb` produces charts and graphs while `visual_set_2.ipynb` produces interactive HTML visualizations (maps & quadrant chart) and static small multiple maps. These are outputted to their respective subfolders in the `visualizations` folder. 
+
+---
+---
+
+## AI disclosure
+
+In accordance with the CYPLAN 101 Generative AI Policy, AI was used as a supplementary brainstorming, debugging, and as an editorial aid during the development of this project. Specifically, AI assistance was limited to sourcing python method documentation, troubleshooting Python syntax and memory constraints and reviewing report drafts for clarity. All methodological decisions, spatial join logic, and analytical conclusions were formulated by project team members Goryune Papazian, Aaron Chang, and Yaqi Wen. In compliance with course guidelines: All AI-generated explanations and references were independently verified against official U.S. Census Bureau documentation (LODES8 Technical Documentation, ACS Table B08301), MTC Vital Signs definitions, and CYPLAN 101 lecture and lab materials. Every line of code was was manually typed out and tested by the team rather than copied and pasted, and all group members understand the implementation of the code processes.

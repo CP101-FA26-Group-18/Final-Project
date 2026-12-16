@@ -134,12 +134,10 @@
     }
 
 
-
-
-    // builds every layer from the current year and county selection
+    // builds each layer from the selected year and county
     function buildLayers() {
-      // the checkboxes only filter the arcs: a flow is kept if it starts or ends
-      // in a checked county. All county shapes, dots and labels always stay visible.
+      // the checkboxes only filter (show or unshow) the flow arcs that start or end in the selected counties
+      // county shapes and labels are always visible
       const shownCounties = COUNTIES_GEOJSON.features;
       const shownNodes = NODES_DATA;
       const shownFlows = FLOWS_BY_YEAR[currentYear].filter(d => selectedCounties.has(d.h_county) || selectedCounties.has(d.w_county));
@@ -252,7 +250,7 @@
       }
     });
 
-    // redraw the map, and keep the check boxes and hint in step with the selection
+    // redraw the map when year and county selections change
     function refreshMap() {
       deckgl.setProps({ layers: buildLayers() });
 
@@ -275,7 +273,7 @@
       refreshMap();
     }
 
-    // "All Counties": checking selects every county, unchecking clears the selection
+    // choosing "All Counties" auto selects boxes for all county & unchecking does the opposite
     function toggleAll(checked) {
       selectedCounties = checked ? new Set(ALL_COUNTIES) : new Set();
       refreshMap();

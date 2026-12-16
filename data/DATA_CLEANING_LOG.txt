@@ -208,8 +208,8 @@ County Name Mapping:          Mapped 9 Bay Area FIPS codes to county string name
 Indicator Formulation:        WFH Proportion = B08301_021E / B08301_001E
 
 Handling missing values for Napa county
-Napa County (FIPS = 06055) NaNs:    2 years: 2021 and 2022 (determined by inspection)
-Solution:    Preserved as NaN (omitted by Census due to small sample sizes for those years)
+Napa County (FIPS = 06055):    2 years: 2021 and 2022 (determined by inspection)
+Solution:    estimate assumed values using Solano and Sonoma's change relative to 2023
 
 Dimensions of cleaned dataframe
 Number of rows (counties):     9

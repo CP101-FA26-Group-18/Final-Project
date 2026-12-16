@@ -79,7 +79,7 @@
     let zoomedIn = false;
     let focusCounty = null;
 
-    // color of the bin a value falls in
+    // gets the color of the bin a value is in
     function binColor(v, bounds) {
       if (v === null) return NO_DATA;
       for (let i = 1; i < bounds.length - 1; i++) {
@@ -91,7 +91,8 @@
     function fmt(v) { return v === null ? "n/a" : (v > 0 ? "+" : "") + v.toLocaleString("en-US"); }
     function fmtK(b) { return b === 0 ? "0" : (b > 0 ? "+" : "-") + Math.abs(b) / 1000 + "k"; }
 
-    // point-in-polygon test (ray casting), used to find the county at the center of the screen
+    // point-in-polygon test (ray casting)
+    // used to find the county at the center of the screen so we can zoom in on the cities of the correct county
     function inRing(x, y, ring) {
       let inside = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -108,7 +109,7 @@
           if (inRing(lon, lat, poly[0]) && !poly.slice(1).some(h => inRing(lon, lat, h))) return f.properties.county;
         }
       }
-      // center is over water: use the nearest county label point
+      // center is over water so we use the nearest county label point (useful for SF case)
       let best = null, bestD = Infinity;
       for (const n of NODES_DATA) {
         const d = ((n.position[0] - lon) * 0.79) ** 2 + (n.position[1] - lat) ** 2;
@@ -146,7 +147,7 @@
         updateTriggers: { getFillColor: [yearIdx] }
       });
 
-      // county names, only in county view; San Francisco's sits to the left of the county
+      // makes county names only appearin county view (SF label is to the left)
       const labelLayer = new deck.TextLayer({
         id: "county-labels",
         data: NODES_DATA,
@@ -185,7 +186,7 @@
       initialViewState: { longitude: -122.25, latitude: 37.85, zoom: 7.6, pitch: 0, bearing: 0 },
       controller: true,
       layers: [],
-      // runs every time the user zooms or pans
+      // runs every time the user zooms or pans so it dosent get stuck
       onViewStateChange: ({ viewState }) => {
         const nowZoomed = viewState.zoom >= ZOOM_THRESHOLD;
         const nowCounty = nowZoomed ? countyAt(viewState.longitude, viewState.latitude) : null;
