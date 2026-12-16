@@ -1,4 +1,4 @@
-# CP101 Project - Group 18
+# CP101 Project - Group 18 - Track B
 ### Daytime Population Trends in the Bay Area Before and After the Covid Pandemic
 
 project repo can be found at: [github repo](https://github.com/CP101-FA26-Group-18/Final-Project)  \
