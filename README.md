@@ -1,4 +1,5 @@
-# CP101 Project - Group 18
+# CP101 Project - Group 18 - Track B
+### Daytime Population Trends in the Bay Area Before and After the Covid Pandemic
 
 project repo can be found at: [github repo](https://github.com/CP101-FA26-Group-18/Final-Project)  \
 project report website can be found at: [github page](https://cp101-fa26-group-18.github.io/Final-Project/#top)
@@ -49,7 +50,7 @@ CP101_project_18/
 │       ├── acs/
 │       ├── boundaries/
 │       └── lodes/
-├── notebooks/            # contains all notebooks, including main.ipynb
+├── notebooks/            # contains all notebooks, excluding main.ipynb
 ├── visualizations/       # has various subfolders for different visualization types
 ├── analysis/             # .py file that defines functions in here
 ├── README.md             # this file; instructions
@@ -78,7 +79,7 @@ All thses files were dowloaded in compressed form manually for the purposes of t
 
 ## Data cleaning methodology and logging
 
-in the data folder are two informational files: DATA_CLEANING_DESC.md explains the rational behind our decisions and DATA_CLEANING_LOG.txt compiles the dataset cleaning summaries that main_analysis.ipynb generates. NOTE ON MANUAL CHANGES THAT MUST BE MADE: if you want the notebook to produce these summaries present in the log text file, you have to change the year manually in the notebook (you will recieve it being already set to 2023).
+in the data folder are two informational files: DATA_CLEANING_DESC.md explains the rational behind our decisions and DATA_CLEANING_LOG.txt compiles the dataset cleaning summaries that `analysis.ipynb` generates. NOTE ON MANUAL CHANGES THAT MUST BE MADE: if you want the notebook to produce these summaries present in the log text file, you have to change the year manually in the notebook (you will recieve it being already set to 2023).
 
 ---
 ---
@@ -91,7 +92,7 @@ It is only necessary to run `main.ipynb` which will run all the other notebooks 
 Once raw data files are placed in their respective folders, run the `analysis.ipynb` notebook found in the `notebooks` folder. This notebooks first process the LODES datasets into csv files where each row represents a unique work location and home location pair, and the 'commuters' column indicated the number of workers corresponding to that pair. The notebooks return these csv files, one each for census tract, administrative city, and county spatial granularities seperately. Then the notebook cleans ACS means of transportation table and returns a summary table that indicates the proportion of people who work from home for each bay area county. Cleaned csv files are placed in the `data/processed` folder.
 
 #### Note on LODES Data Cleaning
-Please keep in mind that each LODES dataset requires about 1 GB of RAM, and the entire main_analysis notebook uses approximately 10 GB RAM. The dataset cleaninig code has been previously executed and the cleaned output CSVs is provided in `/data/processed`.
+Please keep in mind that each LODES dataset requires about 1 GB of RAM, and the entire `analysis.ipynb` notebook uses approximately 10 GB RAM. The dataset cleaninig code has been previously executed and the cleaned output CSVs is provided in `/data/processed`.
 
 #### Note on ACS Cleaning
 There are some missing values in the dataset for Napa county, which was was discovered by manually checking. We hardcode a solution to this missing data: values are estimated from neighboring counties which gives us proxy WFH-adusted commuter counts for Napa in 2021 and 2022.
